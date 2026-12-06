@@ -20,8 +20,10 @@ def main():
     os.makedirs("output", exist_ok=True)
     assert 1 <= len(LINE) <= 280, f"line is {len(LINE)} chars, must be 1-280"
     assert LINE.strip(), "line must not be only whitespace"
+    assert "\n" not in LINE, "entry must be a single line"
     with open("output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    print(f"wrote {len(LINE)} chars to output/entry.txt")
 
 
 if __name__ == "__main__":
